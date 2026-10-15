@@ -2,7 +2,7 @@ use http::Uri;
 use opentelemetry::{trace::TraceContextExt, Context};
 use pingora_http::{RequestHeader as PRequestHeader, ResponseHeader as PResponseHeader};
 use pingora_proxy::Session as PSession;
-use std::{mem::take, str::FromStr};
+use std::mem::take;
 use tracing::debug;
 
 use crate::{
@@ -195,7 +195,7 @@ impl<'a> Session<'a> {
             PathFilter::StartWith { value } => {
                 new_path_str.replace_range(0..value.len(), "");
             }
-            PathFilter::EndWith { value } => {}
+            PathFilter::EndWith { .. } => {}
         }
 
         let uri = new_path_str.parse::<Uri>().unwrap();

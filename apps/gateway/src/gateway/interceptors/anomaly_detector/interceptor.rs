@@ -14,7 +14,6 @@ use crate::{
 use super::rules::{DetectionRule, RequestContext};
 
 pub struct AnomalyDetectorConfig {
-    pub redis_url: String,
     pub max_payload_size: u64,
     pub duplicate_threshold: u64,
     pub duplicate_multi_ip_threshold: u64,
@@ -30,7 +29,6 @@ pub struct AnomalyDetectorConfig {
 
 pub struct AnomalyDetectorInterceptor {
     pub(crate) filter: Option<String>,
-    pub(crate) config: AnomalyDetectorConfig,
     pub(crate) cache: Cache<String, String>,
     pub(crate) rules: Vec<Arc<dyn DetectionRule>>,
 }
@@ -38,11 +36,10 @@ pub struct AnomalyDetectorInterceptor {
 impl AnomalyDetectorInterceptor {
     pub fn build(
         filter: Option<String>,
-        config: AnomalyDetectorConfig,
         cache: Cache<String, String>,
         rules: Vec<Arc<dyn DetectionRule>>,
     ) -> Self {
-        Self { filter, config, cache, rules }
+        Self { filter, cache, rules }
     }
 
     /// Extracts a client identity using a priority-based strategy:

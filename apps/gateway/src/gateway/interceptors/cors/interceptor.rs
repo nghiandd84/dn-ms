@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use http::{HeaderName, Method, StatusCode};
+use http::{Method, StatusCode};
 use pingora_http::ResponseHeader;
 use tracing::debug;
 use url::Url;

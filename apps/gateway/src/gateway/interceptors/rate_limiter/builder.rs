@@ -1,7 +1,6 @@
 use std::{sync::Arc, time::Duration};
 
 use tracing::debug;
-use tracing_subscriber::field::debug;
 
 use crate::{
     config::source_config::InterceptorConfig,

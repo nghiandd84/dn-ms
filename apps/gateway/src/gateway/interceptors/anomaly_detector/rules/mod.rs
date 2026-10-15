@@ -19,7 +19,6 @@ pub struct RequestContext {
 pub struct Violation {
     pub rule: &'static str,
     pub reason: String,
-    pub status_code: u16,
 }
 
 #[async_trait]

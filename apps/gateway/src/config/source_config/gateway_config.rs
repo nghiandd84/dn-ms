@@ -68,21 +68,3 @@ pub fn find_router_config<'a>(
     Err(Error::from_str("Not found router"))
 }
 
-pub fn find_interceptors_config<'a>(
-    gateway_config: &'a GatewayConfig,
-    filter: &'a Filter,
-) -> Vec<InterceptorConfig> {
-    let mut resutlt: Vec<InterceptorConfig> = vec![];
-    let search_filter = filter.name.clone();
-    for interceptor_config in &gateway_config.interceptors {
-        match &interceptor_config.filter {
-            Some(filter_name) => {
-                if *filter_name == search_filter && interceptor_config.enabled {
-                    resutlt.push(interceptor_config.clone());
-                }
-            }
-            _ => {}
-        }
-    }
-    resutlt
-}

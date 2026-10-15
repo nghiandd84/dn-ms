@@ -1,7 +1,5 @@
 [workspace]
 resolver = "2"
-autobins = false
-rust-version = "1.85.0"
 members = [
     # Tools
     "libs/tools/dn-consul",
@@ -171,6 +169,7 @@ members = [
 [workspace.package]
 version = "0.0.1"
 authors = ["NGHIA NDD"]
+rust-version = "1.85.0"
 
 [workspace.dependencies]
 anyhow = { version ="1.0.100" }

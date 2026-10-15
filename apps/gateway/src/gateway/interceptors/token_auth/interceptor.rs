@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use opentelemetry::baggage::{Baggage, BaggageExt};
+use opentelemetry::baggage::BaggageExt;
 use tracing::debug;
 use tracing_opentelemetry::OpenTelemetrySpanExt;
 
@@ -12,6 +12,9 @@ use features_auth_remote::TokenService;
 
 #[derive(Debug)]
 pub struct TokenAuthConfig {
+    // Parsed from interceptor config (see config.yaml). Not yet consumed in code:
+    // token verification currently uses features_auth_remote::TokenService.
+    #[allow(dead_code)]
     pub verify_endpoint: Option<String>,
     pub use_auth_service: bool,
 }

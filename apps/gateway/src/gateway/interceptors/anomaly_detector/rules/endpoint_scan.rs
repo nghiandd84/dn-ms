@@ -23,7 +23,6 @@ impl DetectionRule for EndpointScanRule {
             return Some(Violation {
                 rule: "endpoint_scan",
                 reason: "IP blocked due to endpoint scanning".to_string(),
-                status_code: 403,
             });
         }
         None

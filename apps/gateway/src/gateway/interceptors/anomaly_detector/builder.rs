@@ -37,7 +37,6 @@ impl InterceptorBuilder for AnomalyDetectorInterceptorBuilder {
             .unwrap_or_else(|| "redis://127.0.0.1/".to_string());
 
         let cfg = AnomalyDetectorConfig {
-            redis_url: redis_url.clone(),
             max_payload_size: parse_or(&config_map, "max_payload_size", 1_048_576),
             duplicate_threshold: parse_or(&config_map, "duplicate_threshold", 5),
             duplicate_multi_ip_threshold: parse_or(&config_map, "duplicate_multi_ip_threshold", 10),
@@ -79,7 +78,7 @@ impl InterceptorBuilder for AnomalyDetectorInterceptorBuilder {
         ];
 
         let filter = interceptor_config.filter;
-        let interceptor = AnomalyDetectorInterceptor::build(filter, cfg, cache, rules);
+        let interceptor = AnomalyDetectorInterceptor::build(filter, cache, rules);
 
         Ok(Arc::new(interceptor))
     }

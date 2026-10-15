@@ -23,7 +23,6 @@ impl DetectionRule for RapidPathSwitchRule {
             return Some(Violation {
                 rule: "rapid_path_switch",
                 reason: "IP blocked due to rapid path switching".to_string(),
-                status_code: 403,
             });
         }
 
@@ -48,7 +47,6 @@ impl DetectionRule for RapidPathSwitchRule {
             return Some(Violation {
                 rule: "rapid_path_switch",
                 reason: format!("Accessed {} distinct paths in window", path_list.len()),
-                status_code: 403,
             });
         }
 

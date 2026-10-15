@@ -1,8 +1,8 @@
 use std::sync::Arc;
 
 use axum::{
-    extract::{FromRequestParts, Request, State as AxumState},
-    http::{request::Parts, StatusCode},
+    extract::{Request, State as AxumState},
+    http::StatusCode,
     middleware::Next,
     response::IntoResponse,
     routing::{get, post},

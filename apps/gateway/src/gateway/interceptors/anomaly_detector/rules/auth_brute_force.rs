@@ -22,7 +22,6 @@ impl DetectionRule for AuthBruteForceRule {
             return Some(Violation {
                 rule: "auth_brute_force",
                 reason: "IP blocked due to repeated auth failures".to_string(),
-                status_code: 403,
             });
         }
         None

@@ -41,7 +41,3 @@ impl fmt::Display for Phase {
         write!(f, "{}", phase_str)
     }
 }
-
-pub fn is_phase_enabed(phase_mask: PhaseMask, phase: &Phase) -> bool {
-    (phase_mask & phase.mask()) == phase.mask()
-}

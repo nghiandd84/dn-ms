@@ -18,7 +18,6 @@ impl DetectionRule for PayloadSizeRule {
             return Some(Violation {
                 rule: "payload_size",
                 reason: format!("Payload size {} exceeds max {}", ctx.content_length, self.max_size),
-                status_code: 413,
             });
         }
         None

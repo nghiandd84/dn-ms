@@ -35,7 +35,6 @@ impl DetectionRule for DuplicatePayloadRule {
             return Some(Violation {
                 rule: "duplicate_payload",
                 reason: format!("Duplicate payload detected {} times from same client", new_count),
-                status_code: 429,
             });
         }
 
@@ -59,7 +58,6 @@ impl DetectionRule for DuplicatePayloadRule {
             return Some(Violation {
                 rule: "duplicate_payload_multi_ip",
                 reason: format!("Same payload from {} distinct IPs", ip_list.len()),
-                status_code: 429,
             });
         }
 
