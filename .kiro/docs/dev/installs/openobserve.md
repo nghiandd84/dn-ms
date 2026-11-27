@@ -26,7 +26,7 @@ sudo nano /etc/openobserve/openobserve.env
 Paste the following into the file (change the password to something secure!):
 ```
 ZO_ROOT_USER_EMAIL=admin@example.com
-ZO_ROOT_USER_PASSWORD=Tes@789
+ZO_ROOT_USER_PASSWORD=MyLogServer@123$%^789
 ZO_DATA_DIR=/var/lib/openobserve
 ```
 
